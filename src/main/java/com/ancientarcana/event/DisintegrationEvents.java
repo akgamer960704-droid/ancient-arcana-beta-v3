@@ -85,7 +85,7 @@ public class DisintegrationEvents {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLootingLevel(LootingLevelEvent event) {
         if (Boolean.TRUE.equals(FORCE_MAX_LOOTING.get())
-                || wasKilledByDisintegration(event.getTarget(), event.getDamageSource())) {
+                || wasKilledByDisintegration(event.getEntity(), event.getDamageSource())) {
             event.setLootingLevel(Math.max(event.getLootingLevel(), MAX_LOOTING_LEVEL));
         }
     }
